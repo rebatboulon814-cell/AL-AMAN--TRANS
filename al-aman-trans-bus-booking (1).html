@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL.AMAN TRANS - حجز تذاكر الحافلة (الجزائر ➔ القرارة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-light: #e8f1f8;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(9, 50, 86, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .topbar-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .info-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-chip a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .hero {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--primary);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .route-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.14);
+    }
+
+    .option-card .opt-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #b45309;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-present {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .badge-waiting {
+      background: var(--accent-light);
+      color: #b45309;
+    }
+
+    .badge-paid {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-office {
+      background: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Ticket Card */
+    .ticket-box {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bus-tag {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .ticket-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .ticket-item {
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ticket-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .ticket-item strong {
+      color: var(--text);
+    }
+
+    .qr-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .scanner-box {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    video#qrVideo {
+      width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      background: #000;
+      display: none;
+      margin-top: 10px;
+    }
+
+    .list-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #ticketPrintArea, #ticketPrintArea * {
+        visibility: visible;
+      }
+      #ticketPrintArea {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" id="topCompanyBadge">AL.AMAN TRANS</div>
+        <div>
+          <div class="brand-title" id="topCompanyName">AL.AMAN TRANS</div>
+          <div class="brand-sub">خط النقل: الجزائر العاصمة ➔ القرارة</div>
+        </div>
+      </div>
+
+      <div class="topbar-info">
+        <div class="info-chip">
+          <span>RIP:</span>
+          <strong id="topRip">0042135082</strong>
+          <button class="copy-btn" onclick="copyText(getConfig().rip, 'تم نسخ رقم الريب')">نسخ</button>
+        </div>
+        <div class="info-chip">
+          <span>المسؤول:</span>
+          <a href="tel:0699319070" id="topPhoneLink"><strong id="topPhone">0699319070</strong></a>
+          <button class="copy-btn" onclick="copyText(getConfig().supervisorPhone, 'تم نسخ رقم المسؤول')">نسخ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1 id="heroTitle">حجز تذاكر الحافلة — الجزائر ➔ القرارة</h1>
+        <p id="heroSubtitle">احجز تذكرتك إلكترونياً أو في المكتب واختر محطة الانطلاق بسهولة مع إصدار تذكرة برمز QR</p>
+      </div>
+      <div class="route-pill">الجزائر ➔ القرارة</div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="booking" onclick="switchTab('booking')">
+        🎫 حجز تذكرة (مسافر)
+      </button>
+      <button class="tab-btn" data-tab="supervisor" onclick="switchTab('supervisor')">
+        🚌 مسؤول الحافلات (مكتب + مسح QR)
+      </button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+        ⚙️ تعديل الموقع
+      </button>
+    </nav>
+
+    <!-- TAB 1: PASSENGER BOOKING -->
+    <section id="panel-booking" class="panel active">
+      <div class="grid-2">
+        <!-- Left Column: Passenger & Trip Form -->
+        <div class="card">
+          <div class="card-title">
+            <span>1. معلومات المسافر والرحلة</span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="pName">الاسم الكامل *</label>
+            <input type="text" id="pName" placeholder="أدخل الاسم واللقب الكامل" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="pPhone">رقم الهاتف *</label>
+            <input type="tel" id="pPhone" placeholder="مثال: 0550123456" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">محطة الانطلاق *</label>
+            <div class="option-grid" id="passengerStationsGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">نوع الرحلة *</label>
+            <div class="option-grid" id="passengerTripTypeGrid"></div>
+          </div>
+
+          <div class="grid-2" style="gap: 12px;">
+            <div class="form-group">
+              <label class="field-label" for="pDate">تاريخ الذهاب (الجزائر ➔ القرارة) *</label>
+              <input type="date" id="pDate" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="pTripSelect">موعد الانطلاق ورقم الحافلة *</label>
+              <select id="pTripSelect" onchange="updateBookingSummary()"></select>
+            </div>
+          </div>
+
+          <div id="returnDateGroup" class="form-group" style="display: none;">
+            <label class="field-label" for="pReturnDate">تاريخ العودة (القرارة ➔ الجزائر) *</label>
+            <input type="date" id="pReturnDate" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">طريقة الحصول على التذكرة والدفع *</label>
+            <div class="option-grid" id="passengerTicketModeGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Summary & Confirm -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. ملخص الحجز وإصدار التذكرة</span>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>الشركة:</span>
+              <strong id="sumCompany">AL.AMAN TRANS</strong>
+            </div>
+            <div class="summary-row">
+              <span>الوجهة:</span>
+              <strong>الجزائر ➔ القرارة</strong>
+            </div>
+            <div class="summary-row">
+              <span>نوع الرحلة:</span>
+              <strong id="sumTripType">ذهاب فقط</strong>
+            </div>
+            <div class="summary-row">
+              <span>محطة الانطلاق:</span>
+              <strong id="sumStation">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>رقم الحافلة والوقت:</span>
+              <strong id="sumBus">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>نظام التذكرة:</span>
+              <strong id="sumMode">تذكرة إلكترونية</strong>
+            </div>
+            <div class="summary-total">
+              <span>المبلغ الإجمالي:</span>
+              <span id="sumPrice">0 دج</span>
+            </div>
+          </div>
+
+          <div class="summary-box" style="background: #eff6ff; border-color: #93c5fd;">
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px;">
+              معلومات الدفع والتواصل:
+            </div>
+            <div style="font-size: 0.84rem; color: var(--text);">
+              • رقم RIP للشركة: <strong id="sumRip">0042135082</strong>
+            </div>
+            <div style="font-size: 0.84rem; color: var(--text);">
+              • هاتف المسؤول: <strong id="sumPhone">0699319070</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; padding: 13px;" onclick="handlePassengerSubmit()">
+            تأكيد الحجز وإصدار التذكرة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUPERVISOR DASHBOARD -->
+    <section id="panel-supervisor" class="panel">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">إجمالي المسافرين</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: var(--success);" id="statPresent">0</div>
+          <div class="stat-label">حاضر (تم مسح QR)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: #b45309;" id="statWaiting">0</div>
+          <div class="stat-label">في انتظار الصعود</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="font-size: 1.15rem;" id="statSupervisorPhone">0699319070</div>
+          <div class="stat-label">رقم تواصل المسؤول</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Office Registration (Supervisor Only) -->
+        <div class="card">
+          <div class="card-title">
+            <span>📝 تسجيل زبون في المكتب وإخراج التذكرة</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+            خاص بالمسؤول: سجل معلومات الزبون الذي يحضر إلى المكتب وأصدر تذكرته فوراً مع رقم الحافلة ورمز QR.
+          </p>
+
+          <div class="form-group">
+            <label class="field-label" for="offName">الاسم الكامل للزبون *</label>
+            <input type="text" id="offName" placeholder="الاسم واللقب" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="offPhone">رقم الهاتف *</label>
+            <input type="tel" id="offPhone" placeholder="0550 / 0660 / 0770..." />
+          </div>
+
+          <div class="grid-2" style="gap: 10px;">
+            <div class="form-group">
+              <label class="field-label" for="offStation">محطة الانطلاق *</label>
+              <select id="offStation"></select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="offTripType">نوع الرحلة *</label>
+              <select id="offTripType"></select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 10px;">
+            <div class="form-group">
+              <label class="field-label" for="offDate">تاريخ الذهاب *</label>
+              <input type="date" id="offDate" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="offTripSelect">الرحلة / رقم الحافلة *</label>
+              <select id="offTripSelect"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="offPayStatus">حالة الدفع في المكتب</label>
+            <select id="offPayStatus">
+              <option value="مدفوع في المكتب">مدفوع في المكتب</option>
+              <option value="حجز في المكتب (دفع عند الصعود)">حجز في المكتب (دفع عند الصعود)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-success" style="width: 100%;" onclick="handleOfficeBooking()">
+            تسجيل وإخراج التذكرة (معلومات + رقم الحافلة + QR)
+          </button>
+        </div>
+
+        <!-- QR Scanner & Quick Check-in -->
+        <div class="card">
+          <div class="card-title">
+            <span>📷 مسح كود QR عند موعد الانطلاق</span>
+          </div>
+
+          <div class="scanner-box">
+            <div style="font-size: 0.86rem; margin-bottom: 8px; font-weight: 700;">
+              امسح رمز QR من تذكرة المسافر لتأكيد حضوره في القائمة:
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button class="btn btn-accent btn-sm" onclick="startCameraScan()">تشغيل الكاميرا</button>
+              <button class="btn btn-outline btn-sm" onclick="stopCameraScan()">إيقاف الكاميرا</button>
+            </div>
+            <video id="qrVideo" playsinline></video>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="qrManualInput">إدخال أو لصق رمز التذكرة / QR</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="qrManualInput" placeholder="مثال: AMAN-1001" />
+              <button class="btn btn-primary btn-sm" onclick="processQrCode(document.getElementById('qrManualInput').value)">
+                تأكيد الحضور
+              </button>
+            </div>
+          </div>
+
+          <div id="lastScanResult" style="font-size: 0.86rem; color: var(--muted);">
+            لم يتم مسح أي رمز QR بعد في هذه الجلسة.
+          </div>
+        </div>
+      </div>
+
+      <!-- Passengers List Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>📋 قائمة المسافرين وحالة الحضور</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportPassengersCSV()">تصدير CSV</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAllBookings()">تفريغ القائمة</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="stationFilterBar"></div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchPassenger" placeholder="ابحث بالاسم، الهاتف، رقم التذكرة، أو رقم الحافلة..." oninput="renderPassengersTable()" style="max-width: 340px;" />
+          <select id="statusFilter" onchange="renderPassengersTable()" style="max-width: 200px;">
+            <option value="ALL">جميع الحالات</option>
+            <option value="PRESENT">حاضر فقط</option>
+            <option value="WAITING">في الانتظار فقط</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم التذكرة</th>
+                <th>الاسم الكامل</th>
+                <th>رقم الهاتف</th>
+                <th>محطة الانطلاق</th>
+                <th>رقم الحافلة والوقت</th>
+                <th>نوع الرحلة</th>
+                <th>نوع التذكرة</th>
+                <th>الحضور (QR)</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="passengersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EDIT WEBSITE SETTINGS -->
+    <section id="panel-settings" class="panel">
+      <div class="grid-2">
+        <!-- Brand & Pricing -->
+        <div class="card">
+          <div class="card-title">
+            <span>🏢 هوية الشركة والأسعار والنصوص</span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="cfgCompanyName">اسم الشركة</label>
+            <input type="text" id="cfgCompanyName" />
+          </div>
+
+          <div class="grid-2" style="gap: 10px;">
+            <div class="form-group">
+              <label class="field-label" for="cfgRip">رقم RIP</label>
+              <input type="text" id="cfgRip" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfgPhone">رقم هاتف المسؤول</label>
+              <input type="tel" id="cfgPhone" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="cfgHeroTitle">العنوان الرئيسي للموقع</label>
+            <input type="text" id="cfgHeroTitle" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="cfgHeroSubtitle">الوصف التعريفي</label>
+            <input type="text" id="cfgHeroSubtitle" />
+          </div>
+
+          <div class="grid-2" style="gap: 10px;">
+            <div class="form-group">
+              <label class="field-label" for="cfgPriceOneWay">سعر الذهاب فقط (دج)</label>
+              <input type="number" id="cfgPriceOneWay" min="0" step="50" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfgPriceRoundTrip">سعر الذهاب والإياب (دج)</label>
+              <input type="number" id="cfgPriceRoundTrip" min="0" step="50" />
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">تفعيل خيار الذهاب والإياب</span>
+            <input type="checkbox" id="cfgAllowRoundTrip" style="width: 20px; height: 20px;" />
+          </div>
+
+          <div class="switch-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">تفعيل التذكرة الإلكترونية (الدفع الإلكتروني)</span>
+            <input type="checkbox" id="cfgAllowEticket" style="width: 20px; height: 20px;" />
+          </div>
+
+          <div class="switch-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">تفعيل الحجز في المكتب</span>
+            <input type="checkbox" id="cfgAllowOffice" style="width: 20px; height: 20px;" />
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+            <button class="btn btn-primary" onclick="saveGeneralSettings()">حفظ التعديلات</button>
+            <button class="btn btn-outline" onclick="resetDefaultConfig()">استعادة الافتراضي</button>
+          </div>
+        </div>
+
+        <!-- Stations & Buses -->
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>📍 محطات الانطلاق (الجزائر ➔ القرارة)</span>
+            </div>
+            <div id="stationsManageList"></div>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <input type="text" id="newStationInput" placeholder="اسم محطة جديدة..." />
+              <button class="btn btn-accent btn-sm" onclick="addStation()">إضافة</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🚌 أرقام الحافلات ومواعيد الانطلاق</span>
+            </div>
+            <div id="tripsManageList"></div>
+            <div class="grid-2" style="gap: 8px; margin-top: 10px;">
+              <input type="text" id="newBusNumber" placeholder="رقم الحافلة (مثال: BUS-04)" />
+              <input type="text" id="newTripTime" placeholder="الوقت (مثال: 22:00)" />
+            </div>
+            <button class="btn btn-accent btn-sm" style="margin-top: 8px; width: 100%;" onclick="addTrip()">
+              إضافة رحلة / حافلة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment Gateway Modal -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">💳 الدفع الإلكتروني — AL.AMAN TRANS</div>
+        <button class="close-btn" onclick="closeModal('paymentModal')">✕</button>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>المبلغ المطلوب:</span>
+          <strong id="payModalAmount" style="color: var(--primary-dark);">0 دج</strong>
+        </div>
+        <div class="summary-row">
+          <span>رقم RIP التحويل:</span>
+          <strong id="payModalRip">0042135082</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="cardHolder">اسم حامل البطاقة</label>
+        <input type="text" id="cardHolder" placeholder="الاسم الكامل على البطاقة" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="cardNumber">رقم البطاقة (الذهبية / CIB)</label>
+        <input type="text" id="cardNumber" placeholder="6280 XXXX XXXX XXXX" />
+      </div>
+
+      <div class="grid-2" style="gap: 10px;">
+        <div class="form-group">
+          <label class="field-label" for="cardExpiry">تاريخ الانتهاء</label>
+          <input type="text" id="cardExpiry" placeholder="12/28" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="cardCvv">رمز الأمان (CVV)</label>
+          <input type="text" id="cardCvv" placeholder="123" />
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <button class="btn btn-outline btn-sm" onclick="fillDemoCard()">ملء بيانات تجريبية</button>
+        <button class="btn btn-success" style="flex: 1;" onclick="completeOnlinePayment()">
+          إتمام الدفع وإصدار التذكرة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div class="modal-backdrop" id="ticketModal">
+    <div class="modal">
+      <div class="modal-header no-print">
+        <div class="modal-title">🎟️ تذكرة السفر الرسمية</div>
+        <button class="close-btn" onclick="closeModal('ticketModal')">✕</button>
+      </div>
+
+      <div id="ticketPrintArea">
+        <div class="ticket-box" id="ticketContent"></div>
+      </div>
+
+      <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+        <button class="btn btn-primary" style="flex: 1;" onclick="window.print()">طباعة / حفظ التذكرة</button>
+        <button class="btn btn-outline" onclick="closeModal('ticketModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const CONFIG_KEY = "alaman_trans_config_v1";
+    const BOOKINGS_KEY = "alaman_trans_bookings_v1";
+
+    const DEFAULT_CONFIG = {
+      companyName: "AL.AMAN TRANS",
+      rip: "0042135082",
+      supervisorPhone: "0699319070",
+      heroTitle: "حجز تذاكر الحافلة — الجزائر ➔ القرارة",
+      heroSubtitle: "احجز تذكرتك إلكترونياً أو في المكتب واختر محطة الانطلاق بسهولة مع إصدار تذكرة برمز QR",
+      priceOneWay: 2500,
+      priceRoundTrip: 4500,
+      allowRoundTrip: true,
+      allowEticket: true,
+      allowOffice: true,
+      stations: ["محطة الحميز", "محطة أرتيزانة", "محطة بن رضوان"],
+      trips: [
+        { id: "T1", busNumber: "BUS-01", departureTime: "07:00" },
+        { id: "T2", busNumber: "BUS-02", departureTime: "13:30" },
+        { id: "T3", busNumber: "BUS-03", departureTime: "20:00" }
+      ]
+    };
+
+    const SAMPLE_BOOKINGS = [
+      {
+        ticketCode: "AMAN-1001",
+        fullName: "ياسين بن موسى",
+        phone: "0551234567",
+        station: "محطة الحميز",
+        tripType: "ذهاب فقط",
+        date: new Date().toISOString().split("T")[0],
+        returnDate: "",
+        busNumber: "BUS-01",
+        departureTime: "07:00",
+        ticketMode: "تذكرة إلكترونية",
+        paymentStatus: "مدفوع إلكترونياً",
+        price: 2500,
+        present: false,
+        scannedAt: null
+      },
+      {
+        ticketCode: "AMAN-1002",
+        fullName: "سارة قاسمي",
+        phone: "0662345678",
+        station: "محطة أرتيزانة",
+        tripType: "ذهاب وإياب",
+        date: new Date().toISOString().split("T")[0],
+        returnDate: new Date(Date.now() + 3 * 86400000).toISOString().split("T")[0],
+        busNumber: "BUS-01",
+        departureTime: "07:00",
+        ticketMode: "حجز في المكتب",
+        paymentStatus: "مدفوع في المكتب",
+        price: 4500,
+        present: true,
+        scannedAt: "06:45"
+      },
+      {
+        ticketCode: "AMAN-1003",
+        fullName: "كريم حمودي",
+        phone: "0773456789",
+        station: "محطة بن رضوان",
+        tripType: "ذهاب فقط",
+        date: new Date().toISOString().split("T")[0],
+        returnDate: "",
+        busNumber: "BUS-02",
+        departureTime: "13:30",
+        ticketMode: "تذكرة إلكترونية",
+        paymentStatus: "مدفوع إلكترونياً",
+        price: 2500,
+        present: false,
+        scannedAt: null
+      }
+    ];
+
+    let selectedStation = "";
+    let selectedTripType = "ONE_WAY";
+    let selectedTicketMode = "E_TICKET";
+    let pendingBookingDraft = null;
+    let activeStationFilter = "ALL";
+    let cameraStream = null;
+    let scanLoopId = null;
+
+    function getConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (!raw) return structuredClone(DEFAULT_CONFIG);
+        return { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(DEFAULT_CONFIG);
+      }
+    }
+
+    function saveConfig(cfg) {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+    }
+
+    function getBookings() {
+      try {
+        const raw = localStorage.getItem(BOOKINGS_KEY);
+        if (!raw) {
+          localStorage.setItem(BOOKINGS_KEY, JSON.stringify(SAMPLE_BOOKINGS));
+          return structuredClone(SAMPLE_BOOKINGS);
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return structuredClone(SAMPLE_BOOKINGS);
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text);
+      showToast(msg + ": " + text);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+      if (tabName !== "supervisor") {
+        stopCameraScan();
+      } else {
+        renderSupervisorPanel();
+      }
+      if (tabName === "settings") {
+        renderSettingsPanel();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function refreshAllUI() {
+      const cfg = getConfig();
+
+      document.getElementById("topCompanyBadge").textContent = cfg.companyName;
+      document.getElementById("topCompanyName").textContent = cfg.companyName;
+      document.getElementById("topRip").textContent = cfg.rip;
+      document.getElementById("topPhone").textContent = cfg.supervisorPhone;
+      document.getElementById("topPhoneLink").href = "tel:" + cfg.supervisorPhone;
+
+      document.getElementById("heroTitle").textContent = cfg.heroTitle;
+      document.getElementById("heroSubtitle").textContent = cfg.heroSubtitle;
+
+      document.getElementById("sumCompany").textContent = cfg.companyName;
+      document.getElementById("sumRip").textContent = cfg.rip;
+      document.getElementById("sumPhone").textContent = cfg.supervisorPhone;
+      document.getElementById("statSupervisorPhone").textContent = cfg.supervisorPhone;
+
+      const today = new Date().toISOString().split("T")[0];
+      const pDate = document.getElementById("pDate");
+      const offDate = document.getElementById("offDate");
+      if (!pDate.value) pDate.value = today;
+      if (!offDate.value) offDate.value = today;
+
+      // Stations grid for passenger
+      if (!cfg.stations.includes(selectedStation)) {
+        selectedStation = cfg.stations[0] || "";
+      }
+      const stGrid = document.getElementById("passengerStationsGrid");
+      stGrid.innerHTML = "";
+      cfg.stations.forEach(st => {
+        const div = document.createElement("div");
+        div.className = "option-card" + (selectedStation === st ? " selected" : "");
+        div.innerHTML = `<div>${st}</div>`;
+        div.onclick = () => {
+          selectedStation = st;
+          refreshAllUI();
+        };
+        stGrid.appendChild(div);
+      });
+
+      // Trip type options
+      if (!cfg.allowRoundTrip && selectedTripType === "ROUND_TRIP") {
+        selectedTripType = "ONE_WAY";
+      }
+      const ttGrid = document.getElementById("passengerTripTypeGrid");
+      ttGrid.innerHTML = "";
+
+      const oneWayCard = document.createElement("div");
+      oneWayCard.className = "option-card" + (selectedTripType === "ONE_WAY" ? " selected" : "");
+      oneWayCard.innerHTML = `<div>ذهاب فقط</div><div class="opt-sub">${cfg.priceOneWay} دج</div>`;
+      oneWayCard.onclick = () => {
+        selectedTripType = "ONE_WAY";
+        refreshAllUI();
+      };
+      ttGrid.appendChild(oneWayCard);
+
+      if (cfg.allowRoundTrip) {
+        const rtCard = document.createElement("div");
+        rtCard.className = "option-card" + (selectedTripType === "ROUND_TRIP" ? " selected" : "");
+        rtCard.innerHTML = `<div>ذهاب وإياب</div><div class="opt-sub">${cfg.priceRoundTrip} دج</div>`;
+        rtCard.onclick = () => {
+          selectedTripType = "ROUND_TRIP";
+          refreshAllUI();
+        };
+        ttGrid.appendChild(rtCard);
+      }
+
+      document.getElementById("returnDateGroup").style.display =
+        selectedTripType === "ROUND_TRIP" ? "block" : "none";
+
+      // Ticket mode options
+      if (!cfg.allowEticket && selectedTicketMode === "E_TICKET" && cfg.allowOffice) {
+        selectedTicketMode = "OFFICE";
+      }
+      if (!cfg.allowOffice && selectedTicketMode === "OFFICE" && cfg.allowEticket) {
+        selectedTicketMode = "E_TICKET";
+      }
+
+      const tmGrid = document.getElementById("passengerTicketModeGrid");
+      tmGrid.innerHTML = "";
+
+      if (cfg.allowEticket) {
+        const etCard = document.createElement("div");
+        etCard.className = "option-card" + (selectedTicketMode === "E_TICKET" ? " selected" : "");
+        etCard.innerHTML = `<div>تذكرة إلكترونية</div><div class="opt-sub">دفع إلكتروني + QR</div>`;
+        etCard.onclick = () => {
+          selectedTicketMode = "E_TICKET";
+          refreshAllUI();
+        };
+        tmGrid.appendChild(etCard);
+      }
+
+      if (cfg.allowOffice) {
+        const ofCard = document.createElement("div");
+        ofCard.className = "option-card" + (selectedTicketMode === "OFFICE" ? " selected" : "");
+        ofCard.innerHTML = `<div>في المكتب</div><div class="opt-sub">حجز / دفع بالمكتب</div>`;
+        ofCard.onclick = () => {
+          selectedTicketMode = "OFFICE";
+          refreshAllUI();
+        };
+        tmGrid.appendChild(ofCard);
+      }
+
+      // Populate trips dropdowns
+      const pTripSel = document.getElementById("pTripSelect");
+      const offTripSel = document.getElementById("offTripSelect");
+      const prevPTrip = pTripSel.value;
+      const prevOffTrip = offTripSel.value;
+
+      pTripSel.innerHTML = "";
+      offTripSel.innerHTML = "";
+      cfg.trips.forEach(t => {
+        const label = `${t.departureTime} — حافلة ${t.busNumber}`;
+        const o1 = new Option(label, t.id);
+        const o2 = new Option(label, t.id);
+        pTripSel.add(o1);
+        offTripSel.add(o2);
+      });
+      if (prevPTrip && [...pTripSel.options].some(o => o.value === prevPTrip)) pTripSel.value = prevPTrip;
+      if (prevOffTrip && [...offTripSel.options].some(o => o.value === prevOffTrip)) offTripSel.value = prevOffTrip;
+
+      // Office form dropdowns
+      const offStation = document.getElementById("offStation");
+      const prevOffSt = offStation.value;
+      offStation.innerHTML = "";
+      cfg.stations.forEach(s => offStation.add(new Option(s, s)));
+      if (prevOffSt && [...offStation.options].some(o => o.value === prevOffSt)) offStation.value = prevOffSt;
+
+      const offTripType = document.getElementById("offTripType");
+      offTripType.innerHTML = "";
+      offTripType.add(new Option("ذهاب فقط", "ONE_WAY"));
+      if (cfg.allowRoundTrip) {
+        offTripType.add(new Option("ذهاب وإياب", "ROUND_TRIP"));
+      }
+
+      updateBookingSummary();
+      renderSupervisorPanel();
+    }
+
+    function updateBookingSummary() {
+      const cfg = getConfig();
+      const trip = cfg.trips.find(t => t.id === document.getElementById("pTripSelect").value) || cfg.trips[0];
+      const isRound = selectedTripType === "ROUND_TRIP";
+      const price = isRound ? Number(cfg.priceRoundTrip) : Number(cfg.priceOneWay);
+
+      document.getElementById("sumTripType").textContent = isRound ? "ذهاب وإياب" : "ذهاب فقط";
+      document.getElementById("sumStation").textContent = selectedStation || "-";
+      document.getElementById("sumBus").textContent = trip ? `${trip.busNumber} (${trip.departureTime})` : "-";
+      document.getElementById("sumMode").textContent = selectedTicketMode === "E_TICKET" ? "تذكرة إلكترونية" : "في المكتب";
+      document.getElementById("sumPrice").textContent = `${price} دج`;
+    }
+
+    function generateTicketCode() {
+      const bookings = getBookings();
+      const num = 1001 + bookings.length + Math.floor(Math.random() * 89);
+      return "AMAN-" + num;
+    }
+
+    function handlePassengerSubmit() {
+      const cfg = getConfig();
+      const fullName = document.getElementById("pName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const date = document.getElementById("pDate").value;
+      const returnDate = document.getElementById("pReturnDate").value;
+      const trip = cfg.trips.find(t => t.id === document.getElementById("pTripSelect").value) || cfg.trips[0];
+
+      if (!fullName || !phone) {
+        showToast("يرجى إدخال الاسم الكامل ورقم الهاتف");
+        return;
+      }
+      if (!selectedStation) {
+        showToast("يرجى اختيار محطة الانطلاق");
+        return;
+      }
+      if (!date) {
+        showToast("يرجى تحديد تاريخ الذهاب");
+        return;
+      }
+      if (selectedTripType === "ROUND_TRIP" && !returnDate) {
+        showToast("يرجى تحديد تاريخ العودة");
+        return;
+      }
+      if (!trip) {
+        showToast("لا توجد رحلة متاحة");
+        return;
+      }
+
+      const isRound = selectedTripType === "ROUND_TRIP";
+      const price = isRound ? Number(cfg.priceRoundTrip) : Number(cfg.priceOneWay);
+
+      const draft = {
+        ticketCode: generateTicketCode(),
+        fullName,
+        phone,
+        station: selectedStation,
+        tripType: isRound ? "ذهاب وإياب" : "ذهاب فقط",
+        date,
+        returnDate: isRound ? returnDate : "",
+        busNumber: trip.busNumber,
+        departureTime: trip.departureTime,
+        ticketMode: selectedTicketMode === "E_TICKET" ? "تذكرة إلكترونية" : "في المكتب",
+        paymentStatus: selectedTicketMode === "E_TICKET" ? "مدفوع إلكترونياً" : "حجز في المكتب",
+        price,
+        present: false,
+        scannedAt: null
+      };
+
+      if (selectedTicketMode === "E_TICKET") {
+        pendingBookingDraft = draft;
+        document.getElementById("payModalAmount").textContent = `${price} دج`;
+        document.getElementById("payModalRip").textContent = cfg.rip;
+        document.getElementById("cardHolder").value = fullName;
+        openModal("paymentModal");
+      } else {
+        finalizeBooking(draft);
+        document.getElementById("pName").value = "";
+        document.getElementById("pPhone").value = "";
+      }
+    }
+
+    function fillDemoCard() {
+      document.getElementById("cardHolder").value = document.getElementById("cardHolder").value || "زبون AL.AMAN";
+      document.getElementById("cardNumber").value = "6280 4012 9988 1020";
+      document.getElementById("cardExpiry").value = "09/28";
+      document.getElementById("cardCvv").value = "456";
+    }
+
+    function completeOnlinePayment() {
+      const holder = document.getElementById("cardHolder").value.trim();
+      const num = document.getElementById("cardNumber").value.trim();
+      if (!holder || !num) {
+        showToast("يرجى إدخال معلومات البطاقة أو الضغط على ملء بيانات تجريبية");
+        return;
+      }
+      if (!pendingBookingDraft) return;
+
+      pendingBookingDraft.paymentStatus = "مدفوع إلكترونياً ✓";
+      const completed = pendingBookingDraft;
+      pendingBookingDraft = null;
+
+      closeModal("paymentModal");
+      document.getElementById("cardNumber").value = "";
+      document.getElementById("cardExpiry").value = "";
+      document.getElementById("cardCvv").value = "";
+      document.getElementById("pName").value = "";
+      document.getElementById("pPhone").value = "";
+
+      finalizeBooking(completed);
+      showToast("تم الدفع الإلكتروني وإصدار التذكرة بنجاح");
+    }
+
+    function finalizeBooking(booking) {
+      const list = getBookings();
+      list.unshift(booking);
+      saveBookings(list);
+      renderSupervisorPanel();
+      showTicketModal(booking);
+    }
+
+    function handleOfficeBooking() {
+      const cfg = getConfig();
+      const fullName = document.getElementById("offName").value.trim();
+      const phone = document.getElementById("offPhone").value.trim();
+      const station = document.getElementById("offStation").value;
+      const tripTypeCode = document.getElementById("offTripType").value;
+      const date = document.getElementById("offDate").value;
+      const trip = cfg.trips.find(t => t.id === document.getElementById("offTripSelect").value) || cfg.trips[0];
+      const payStatus = document.getElementById("offPayStatus").value;
+
+      if (!fullName || !phone || !station || !date || !trip) {
+        showToast("يرجى ملء جميع الحقول المطلوبة لتسجيل الزبون في المكتب");
+        return;
+      }
+
+      const isRound = tripTypeCode === "ROUND_TRIP";
+      const booking = {
+        ticketCode: generateTicketCode(),
+        fullName,
+        phone,
+        station,
+        tripType: isRound ? "ذهاب وإياب" : "ذهاب فقط",
+        date,
+        returnDate: "",
+        busNumber: trip.busNumber,
+        departureTime: trip.departureTime,
+        ticketMode: "تسجيل المكتب",
+        paymentStatus: payStatus,
+        price: isRound ? Number(cfg.priceRoundTrip) : Number(cfg.priceOneWay),
+        present: false,
+        scannedAt: null
+      };
+
+      document.getElementById("offName").value = "";
+      document.getElementById("offPhone").value = "";
+
+      finalizeBooking(booking);
+      showToast("تم تسجيل الزبون في المكتب وإخراج التذكرة");
+    }
+
+    function showTicketModal(booking) {
+      const cfg = getConfig();
+      const box = document.getElementById("ticketContent");
+      box.innerHTML = `
+        <div class="ticket-top">
+          <div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: var(--primary-dark);">${cfg.companyName}</div>
+            <div style="font-size: 0.82rem; color: var(--muted);">الجزائر ➔ القرارة | رقم التذكرة: <strong>${booking.ticketCode}</strong></div>
+          </div>
+          <div class="bus-tag">حافلة ${booking.busNumber}</div>
+        </div>
+
+        <div class="ticket-details">
+          <div class="ticket-item">
+            <span>الاسم الكامل</span>
+            <strong>${booking.fullName}</strong>
+          </div>
+          <div class="ticket-item">
+            <span>رقم الهاتف</span>
+            <strong>${booking.phone}</strong>
+          </div>
+          <div class="ticket-item">
+            <span>محطة الانطلاق</span>
+            <strong>${booking.station}</strong>
+          </div>
+          <div class="ticket-item">
+            <span>وقت الانطلاق والتاريخ</span>
+            <strong>${booking.departureTime} (${booking.date})</strong>
+          </div>
+          <div class="ticket-item">
+            <span>نوع الرحلة والسعر</span>
+            <strong>${booking.tripType} — ${booking.price} دج</strong>
+          </div>
+          <div class="ticket-item">
+            <span>حالة التذكرة والدفع</span>
+            <strong>${booking.ticketMode} (${booking.paymentStatus})</strong>
+          </div>
+          <div class="ticket-item">
+            <span>رقم RIP الشركة</span>
+            <strong>${cfg.rip}</strong>
+          </div>
+          <div class="ticket-item">
+            <span>هاتف المسؤول</span>
+            <strong>${cfg.supervisorPhone}</strong>
+          </div>
+        </div>
+
+        <div class="qr-area">
+          <div id="qrcodeCanvas"></div>
+          <div style="margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--primary-dark);">
+            رمز QR لتأكيد الحضور عند الصعود (${booking.ticketCode})
+          </div>
+        </div>
+      `;
+
+      openModal("ticketModal");
+      setTimeout(() => {
+        const qrContainer = document.getElementById("qrcodeCanvas");
+        qrContainer.innerHTML = "";
+        const payload = JSON.stringify({
+          ticketCode: booking.ticketCode,
+          name: booking.fullName,
+          phone: booking.phone,
+          bus: booking.busNumber,
+          station: booking.station
+        });
+        new QRCode(qrContainer, {
+          text: payload,
+          width: 150,
+          height: 150,
+          colorDark: "#093256",
+          colorLight: "#ffffff"
+        });
+      }, 50);
+    }
+
+    function renderSupervisorPanel() {
+      const cfg = getConfig();
+      const list = getBookings();
+
+      const total = list.length;
+      const presentCount = list.filter(b => b.present).length;
+      const waitingCount = total - presentCount;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statPresent").textContent = presentCount;
+      document.getElementById("statWaiting").textContent = waitingCount;
+
+      // Station filter chips
+      const filterBar = document.getElementById("stationFilterBar");
+      filterBar.innerHTML = "";
+
+      const allChip = document.createElement("button");
+      allChip.className = "filter-chip" + (activeStationFilter === "ALL" ? " active" : "");
+      allChip.textContent = `كل المحطات (${total})`;
+      allChip.onclick = () => {
+        activeStationFilter = "ALL";
+        renderSupervisorPanel();
+      };
+      filterBar.appendChild(allChip);
+
+      cfg.stations.forEach(st => {
+        const count = list.filter(b => b.station === st).length;
+        const chip = document.createElement("button");
+        chip.className = "filter-chip" + (activeStationFilter === st ? " active" : "");
+        chip.textContent = `${st} (${count})`;
+        chip.onclick = () => {
+          activeStationFilter = st;
+          renderSupervisorPanel();
+        };
+        filterBar.appendChild(chip);
+      });
+
+      renderPassengersTable();
+    }
+
+    function renderPassengersTable() {
+      const list = getBookings();
+      const q = (document.getElementById("searchPassenger")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("statusFilter")?.value || "ALL";
+      const tbody = document.getElementById("passengersTableBody");
+      tbody.innerHTML = "";
+
+      const filtered = list.filter(b => {
+        if (activeStationFilter !== "ALL" && b.station !== activeStationFilter) return false;
+        if (statusFilter === "PRESENT" && !b.present) return false;
+        if (statusFilter === "WAITING" && b.present) return false;
+        if (q) {
+          const hay = `${b.ticketCode} ${b.fullName} ${b.phone} ${b.station} ${b.busNumber}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--muted); padding: 20px;">لا توجد حجوزات مطابقة للتصفية الحالية</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(b => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${b.ticketCode}</strong></td>
+          <td><strong>${b.fullName}</strong></td>
+          <td dir="ltr" style="text-align:right;">${b.phone}</td>
+          <td>${b.station}</td>
+          <td><span class="badge badge-paid">${b.busNumber}</span> (${b.departureTime})</td>
+          <td>${b.tripType}</td>
+          <td><span class="badge ${b.ticketMode.includes("إلكترونية") ? "badge-paid" : "badge-office"}">${b.ticketMode}</span></td>
+          <td>
+            ${b.present
+              ? `<span class="badge badge-present">حاضر ✓ ${b.scannedAt ? "(" + b.scannedAt + ")" : ""}</span>`
+              : `<span class="badge badge-waiting">في الانتظار</span>`
+            }
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn ${b.present ? "btn-outline" : "btn-success"} btn-sm" onclick="togglePresence('${b.ticketCode}')">
+              ${b.present ? "إلغاء الحضور" : "مسح / حضور"}
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="reopenTicket('${b.ticketCode}')">التذكرة</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function togglePresence(ticketCode) {
+      const list = getBookings();
+      const item = list.find(b => b.ticketCode === ticketCode);
+      if (!item) return;
+
+      item.present = !item.present;
+      item.scannedAt = item.present
+        ? new Date().toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" })
+        : null;
+
+      saveBookings(list);
+      renderSupervisorPanel();
+      showToast(item.present ? `تم تسجيل حضور ${item.fullName} (${item.ticketCode})` : `تم إلغاء حضور ${item.fullName}`);
+    }
+
+    function reopenTicket(ticketCode) {
+      const item = getBookings().find(b => b.ticketCode === ticketCode);
+      if (item) showTicketModal(item);
+    }
+
+    function processQrCode(rawVal) {
+      const trimmed = (rawVal || "").trim();
+      if (!trimmed) {
+        showToast("أدخل رقم التذكرة أو امسح رمز QR");
+        return;
+      }
+
+      let code = trimmed;
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (parsed && parsed.ticketCode) code = parsed.ticketCode;
+      } catch (e) {}
+
+      const list = getBookings();
+      const match = list.find(b => b.ticketCode.toLowerCase() === code.toLowerCase());
+      if (!match) {
+        document.getElementById("lastScanResult").innerHTML =
+          `<span style="color: var(--danger); font-weight: 700;">لم يتم العثور على تذكرة بالرمز: ${code}</span>`;
+        showToast("رمز QR غير موجود في القائمة");
+        return;
+      }
+
+      match.present = true;
+      match.scannedAt = new Date().toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" });
+      saveBookings(list);
+      document.getElementById("qrManualInput").value = "";
+
+      document.getElementById("lastScanResult").innerHTML =
+        `<span style="color: var(--success); font-weight: 800;">✓ تم تأكيد حضور: ${match.fullName} — حافلة ${match.busNumber} (${match.station}) في الساعة ${match.scannedAt}</span>`;
+
+      renderSupervisorPanel();
+      showToast(`حاضر: ${match.fullName}`);
+    }
+
+    async function startCameraScan() {
+      const video = document.getElementById("qrVideo");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("الكاميرا غير مدعومة في هذا المتصفح، يمكنك إدخال رمز التذكرة يدوياً");
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        video.srcObject = cameraStream;
+        video.style.display = "block";
+        await video.play();
+        showToast("تم تشغيل الكاميرا لمسح رمز QR");
+
+        if ("BarcodeDetector" in window) {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const tick = async () => {
+            if (!cameraStream) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes.length > 0) {
+                processQrCode(codes[0].rawValue);
+                stopCameraScan();
+                return;
+              }
+            } catch (err) {}
+            scanLoopId = requestAnimationFrame(tick);
+          };
+          scanLoopId = requestAnimationFrame(tick);
+        }
+      } catch (err) {
+        showToast("تعذر الوصول إلى الكاميرا أو تم رفض الإذن");
+      }
+    }
+
+    function stopCameraScan() {
+      if (scanLoopId) cancelAnimationFrame(scanLoopId);
+      scanLoopId = null;
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById("qrVideo");
+      video.style.display = "none";
+      video.srcObject = null;
+    }
+
+    function exportPassengersCSV() {
+      const list = getBookings();
+      const headers = ["رقم التذكرة", "الاسم الكامل", "رقم الهاتف", "محطة الانطلاق", "رقم الحافلة", "الوقت", "التاريخ", "نوع الرحلة", "نوع التذكرة", "الحالة", "وقت الحضور"];
+      const rows = list.map(b => [
+        b.ticketCode, b.fullName, b.phone, b.station, b.busNumber, b.departureTime, b.date,
+        b.tripType, b.ticketMode, b.present ? "حاضر" : "في الانتظار", b.scannedAt || ""
+      ]);
+      const csvContent = "﻿" + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "alaman-trans-passengers.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير قائمة المسافرين CSV");
+    }
+
+    function clearAllBookings() {
+      if (!confirm("هل أنت متأكد من تفريغ قائمة المسافرين بالكامل؟")) return;
+      saveBookings([]);
+      renderSupervisorPanel();
+      showToast("تم تفريغ القائمة");
+    }
+
+    function renderSettingsPanel() {
+      const cfg = getConfig();
+      document.getElementById("cfgCompanyName").value = cfg.companyName;
+      document.getElementById("cfgRip").value = cfg.rip;
+      document.getElementById("cfgPhone").value = cfg.supervisorPhone;
+      document.getElementById("cfgHeroTitle").value = cfg.heroTitle;
+      document.getElementById("cfgHeroSubtitle").value = cfg.heroSubtitle;
+      document.getElementById("cfgPriceOneWay").value = cfg.priceOneWay;
+      document.getElementById("cfgPriceRoundTrip").value = cfg.priceRoundTrip;
+      document.getElementById("cfgAllowRoundTrip").checked = cfg.allowRoundTrip;
+      document.getElementById("cfgAllowEticket").checked = cfg.allowEticket;
+      document.getElementById("cfgAllowOffice").checked = cfg.allowOffice;
+
+      const stList = document.getElementById("stationsManageList");
+      stList.innerHTML = "";
+      cfg.stations.forEach((st, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-row-item";
+        row.innerHTML = `
+          <span><strong>${st}</strong></span>
+          <button class="btn btn-danger btn-sm" onclick="removeStation(${idx})">حذف</button>
+        `;
+        stList.appendChild(row);
+      });
+
+      const trList = document.getElementById("tripsManageList");
+      trList.innerHTML = "";
+      cfg.trips.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-row-item";
+        row.innerHTML = `
+          <span><strong>${t.busNumber}</strong> — وقت الانطلاق: <strong>${t.departureTime}</strong></span>
+          <button class="btn btn-danger btn-sm" onclick="removeTrip(${idx})">حذف</button>
+        `;
+        trList.appendChild(row);
+      });
+    }
+
+    function saveGeneralSettings() {
+      const cfg = getConfig();
+      cfg.companyName = document.getElementById("cfgCompanyName").value.trim() || "AL.AMAN TRANS";
+      cfg.rip = document.getElementById("cfgRip").value.trim() || "0042135082";
+      cfg.supervisorPhone = document.getElementById("cfgPhone").value.trim() || "0699319070";
+      cfg.heroTitle = document.getElementById("cfgHeroTitle").value.trim() || DEFAULT_CONFIG.heroTitle;
+      cfg.heroSubtitle = document.getElementById("cfgHeroSubtitle").value.trim() || DEFAULT_CONFIG.heroSubtitle;
+      cfg.priceOneWay = Number(document.getElementById("cfgPriceOneWay").value) || 0;
+      cfg.priceRoundTrip = Number(document.getElementById("cfgPriceRoundTrip").value) || 0;
+      cfg.allowRoundTrip = document.getElementById("cfgAllowRoundTrip").checked;
+      cfg.allowEticket = document.getElementById("cfgAllowEticket").checked;
+      cfg.allowOffice = document.getElementById("cfgAllowOffice").checked;
+
+      if (!cfg.allowEticket && !cfg.allowOffice) {
+        cfg.allowEticket = true;
+      }
+
+      saveConfig(cfg);
+      refreshAllUI();
+      showToast("تم حفظ إعدادات الموقع بنجاح");
+    }
+
+    function addStation() {
+      const input = document.getElementById("newStationInput");
+      const name = input.value.trim();
+      if (!name) return;
+      const cfg = getConfig();
+      cfg.stations.push(name);
+      saveConfig(cfg);
+      input.value = "";
+      renderSettingsPanel();
+      refreshAllUI();
+      showToast("تمت إضافة المحطة");
+    }
+
+    function removeStation(idx) {
+      const cfg = getConfig();
+      if (cfg.stations.length <= 1) {
+        showToast("يجب الإبقاء على محطة واحدة على الأقل");
+        return;
+      }
+      cfg.stations.splice(idx, 1);
+      saveConfig(cfg);
+      renderSettingsPanel();
+      refreshAllUI();
+      showToast("تم حذف المحطة");
+    }
+
+    function addTrip() {
+      const busInput = document.getElementById("newBusNumber");
+      const timeInput = document.getElementById("newTripTime");
+      const busNumber = busInput.value.trim();
+      const departureTime = timeInput.value.trim();
+      if (!busNumber || !departureTime) {
+        showToast("يرجى إدخال رقم الحافلة ووقت الانطلاق");
+        return;
+      }
+      const cfg = getConfig();
+      cfg.trips.push({ id: "T_" + Date.now(), busNumber, departureTime });
+      saveConfig(cfg);
+      busInput.value = "";
+      timeInput.value = "";
+      renderSettingsPanel();
+      refreshAllUI();
+      showToast("تمت إضافة الحافلة والرحلة");
+    }
+
+    function removeTrip(idx) {
+      const cfg = getConfig();
+      if (cfg.trips.length <= 1) {
+        showToast("يجب الإبقاء على رحلة واحدة على الأقل");
+        return;
+      }
+      cfg.trips.splice(idx, 1);
+      saveConfig(cfg);
+      renderSettingsPanel();
+      refreshAllUI();
+      showToast("تم حذف الرحلة");
+    }
+
+    function resetDefaultConfig() {
+      saveConfig(structuredClone(DEFAULT_CONFIG));
+      renderSettingsPanel();
+      refreshAllUI();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      refreshAllUI();
+      renderSettingsPanel();
+    });
+  </script>
+</body>
+</html>
